@@ -57,3 +57,31 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Docker Setup
+
+Clone the repo and copy the environment file:
+cp .env.example .env
+
+Start containers:
+./vendor/bin/sail up -d
+
+Install dependencies:
+./vendor/bin/sail composer install
+
+Generate application key:
+./vendor/bin/sail artisan key:generate
+
+Run migrations:
+./vendor/bin/sail artisan migrate
+
+Seed 100k records:
+./vendor/bin/sail artisan translations:seed 100000
+
+Run tests:
+./vendor/bin/sail artisan test --coverage
+
+Stop containers:
+./vendor/bin/sail down
+
+Access the API at: http://localhost/api
